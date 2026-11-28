@@ -11,23 +11,31 @@ class City(id: Long, name: String, country: String, population: Int) {
 class Class {
 
 
-    fun openReadyDatabase(context: Context): SQLiteDatabase {
-        // 1. Получаем путь к файлу в приватной папке приложения
-        val dbFile: File = context.getDatabasePath("filebd.db")
+    fun openReadyDatabaseBD(context: Context): SQLiteDatabase {
+        val dbName = "BD.db"
+        val dbFile = context.getDatabasePath(dbName)
+        if (!dbFile.exists()) {
+            dbFile.parentFile?.mkdirs()
 
-        // 2. Проверяем, что файл существует (если копировали из assets)
-        require(dbFile.exists()) { "Файл базы не найден:${dbFile.absolutePath}" }
+            context.assets.open(dbName).use { inputStream ->
+                dbFile.outputStream().use { outputStream ->
+                    inputStream.copyTo(outputStream)
+                }
+            }
+            dbFile.setWritable(true)
+            dbFile.setReadable(true, false)
+            dbFile.setExecutable(true, false)
+        }
 
-        // 3. Открываем базу в режиме ТОЛЬКО ДЛЯ ЧТЕНИЯ (безопасно для справочников)
         return SQLiteDatabase.openDatabase(
-            dbFile.path,                  // Абсолютный путь
-            null,                         // Фабрика курсоров (не нужна)
-            SQLiteDatabase.OPEN_READONLY  // Флаг доступа (или)
+            dbFile.path,
+            null,
+            SQLiteDatabase.OPEN_READWRITE
         )
     }
 
 
-    fun insertCity(db: SQLiteDatabase, name: String, country: String,
+    /*fun insertCity(db: SQLiteDatabase, name: String, country: String,
                    population: Int): Long {
         // 1. Создаем контейнер для данных и кладем в него значения
         val values = ContentValues().apply {
@@ -107,11 +115,67 @@ class Class {
                 arrayOf(cityName) // Аргумент
             )
             return updatedRows // Вернет количество обновленных строк
+        }*/
+
+    fun insertUsers(db: SQLiteDatabase, name: String, login: String,
+                    password: String): Long {
+        // 1. Создаем контейнер для данных и кладем в него значения
+        val values = ContentValues().apply {
+            put("Name", name)             // Колонка "name" = переменная name
+            put("Login", login)       // Колонка "country" = переменная
+            put("Password", password) // Колонка "population" = переменная population
         }
 
+        // 2. Вызываем insert и получаем ID новой строки (или -1 при ошибке)
+        val newRowId = db.insert(
+            "Users", // Имя таблицы
+            null,     // nullColumnHack (нужен, если values пустой)
+            values    // Сами данные
+        )
+        return newRowId
+    }
+
+    fun findUsersByLogin(db: SQLiteDatabase, Login: String):
+            List<User> {
+        val result = mutableListOf<User>()
+
+        // 1. Выполняем сырой запрос. Знак "?" защищает от инъекций.
+        val cursor = db.rawQuery(
+            "SELECT ID, Name, Login, Password FROM Users WHERE Login = ?",
+            arrayOf(Login) // Значения подставляются вместо "?"
+        )
+
+        // 2. use {} гарантирует, что курсор закроется после чтения (даже при ошибке)
+        cursor.use { c ->
+            // 3. Кэшируем индексы колонок ДО цикла (так быстрее)
+            val idIdx = c.getColumnIndexOrThrow("ID")
+            val nameIdx = c.getColumnIndexOrThrow("Name")
+            val loginIdx = c.getColumnIndexOrThrow("Login")
+            val passIdx = c.getColumnIndexOrThrow("Password")
+
+            // 4. moveToNext() возвращает false, когда строки закончились
+            if (c.moveToNext()) {
+                result.add(
+                    User(
+                        ID = c.getInt(idIdx),
+                        Name = c.getString(nameIdx),
+                        Login = c.getString(loginIdx),
+                        Password = c.getString(passIdx)
+                    )
+                )
+            }
+        }
+        return result
     }
 
 
-class User(id: Int, name: String) {
+
+
+    }
+class User(
+    val ID: Int,
+    val Name: String,
+    val Login: String,
+    val Password: String) {
 
 }
