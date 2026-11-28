@@ -30,13 +30,12 @@ class Register_window : AppCompatActivity() {
             if (log != "" && pass != "" && reppass != "") {
                     if (pass == reppass) {
                         if(a.findUsersByLogin(BD,log).isEmpty()){
-                            a.insertUsers(BD,"name",log,pass)
-                            val newId = a.insertUsers(BD, "name", log, pass)
-                            android.util.Log.d("REG", "rowId=$newId, log=[$log], pass=[$pass]")
+                            /*val newId =*/ a.insertUsers(BD, "name", log, pass)
+                            /*android.util.Log.d("REG", "rowId=$newId, log=[$log], pass=[$pass]")
                             if (newId == -1L) {
                                 binding.MistakeText.text = "Ошибка записи в БД"
                                 return@setOnClickListener
-                            }
+                            }*/
                             val intent = Intent(
                                 this,
                                 MainActivity::class.java
