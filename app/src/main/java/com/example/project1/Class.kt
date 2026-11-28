@@ -116,19 +116,19 @@ class Class {
 
 
     fun updateName(
-        db: SQLiteDatabase, cityName: String,
-        newPop: Int
+        db: SQLiteDatabase, Login: String,
+        newName: String
     ): Int {
         // 1. В ContentValues кладем ТОЛЬКО то поле, которое хотим изменить
         val values = ContentValues().apply {
-            put("population", newPop)
+            put("Name", newName)
         }
         // 2. Обновляем строку, где имя совпадает с cityName
         val updatedRows = db.update(
-            "cities",       // Таблица
+            "Users",       // Таблица
             values,         // Новые значения
-            "name = ?",     // Условие
-            arrayOf(cityName) // Аргумент
+            "Login = ?",     // Условие
+            arrayOf(Login) // Аргумент
         )
         return updatedRows // Вернет количество обновленных строк
     }
