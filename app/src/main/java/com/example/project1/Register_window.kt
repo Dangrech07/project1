@@ -21,44 +21,40 @@ class Register_window : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
+        val a = Class()
+        val BD = a.openReadyDatabaseBD(this)
         binding.RegisterRegisterButton.setOnClickListener {
-            val login = binding.registerLogin.text.toString()
+            val log = binding.registerLogin.text.toString().trim()
             val pass = binding.registerPassword.text.toString()
             val reppass = binding.registerPasswordRepit.text.toString()
-            if (login != "") {
-                if (pass != "") {
+            if (log != "" && pass != "" && reppass != "") {
                     if (pass == reppass) {
-                        val intent = Intent(
-                            this,
-                            MainActivity::class.java
-                        ).apply {
-                            putExtra("user_name", login)
-                            putExtra("password", pass)
-                        }
-                        startActivity(intent)
-                    }
-                    else {
-                        binding.MistakeText.text = "Пароли не совпадают!"
-                    }
-                }
-                else {
-                    binding.MistakeText.text = "Поле 'Пароль' не может быть пустым!"
-                }
-            }
-            else {
-                binding.MistakeText.text = "Логин не может быть пустым!"
-            }
+                        if(a.findUsersByLogin(BD,log).isEmpty()){
+                            a.insertUsers(BD,"name",log,pass)
+                            val newId = a.insertUsers(BD, "name", log, pass)
+                            android.util.Log.d("REG", "rowId=$newId, log=[$log], pass=[$pass]")
+                            if (newId == -1L) {
+                                binding.MistakeText.text = "Ошибка записи в БД"
+                                return@setOnClickListener
+                            }
+                            val intent = Intent(
+                                this,
+                                MainActivity::class.java
+                            )
+                            startActivity(intent)
+                            finish()
+                        }else binding.MistakeText.text = "Пользователь с таким логином уже существует!"
+                    } else binding.MistakeText.text = "Пароли не совпадают!"
+            } else binding.MistakeText.text = "Логин и пароль не могут быть пустыми!"
         }
-
         binding.RegisterBackButton.setOnClickListener {
-           val intent = Intent(
-               this,
-               MainActivity::class.java
-           )
-           intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or
+            val intent = Intent(
+                this,
+                MainActivity::class.java
+            )
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or
                     Intent.FLAG_ACTIVITY_SINGLE_TOP)
-           startActivity(intent)
+            startActivity(intent)
         }
     }
 }

@@ -21,26 +21,28 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        var a = Class();
-        var bd=a.openReadyDatabase(this )
+        var a = Class()
+        var BD =a.openReadyDatabaseBD(this)
 
-        val userName = intent.getStringExtra("user_name")?: "Гость"
-        binding.LoginLoginText.setText(userName)
-        val password = intent.getStringExtra("password")
+
 
         binding.LoginLoginButton.setOnClickListener {
-           if(binding.LodinPassword.text.toString() == password) {
-               val intent = Intent(
-                   this,
-                   osnova::class.java
-               )
-               intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                       Intent.FLAG_ACTIVITY_CLEAR_TASK
-               startActivity(intent)
-               finish()
-           }else{
-               binding.MistakeText.text = "Логин или пароль неверны!"
-           }
+            val log = binding.LoginLoginText.text.toString().trim()
+            val password = binding.LodinPassword.text.toString()
+           if(log != "" && password != ""){
+               val users = a.findUsersByLogin(BD,log)
+               if(users.size == 1){
+                   val user = users.first()
+                   if(user.Password == password){
+                       val intent = Intent(this,
+                           osnova::class.java)
+                       intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                               Intent.FLAG_ACTIVITY_CLEAR_TASK
+                       startActivity(intent)
+                       finish()
+                   }else binding.MistakeText.text = "Логин или пароль неверны!"
+               }else binding.MistakeText.text = "Пользователь не найден"
+           }else binding.MistakeText.text = "Логин и пароль не могут быть пустыми!"
         }
 
         binding.LoginRegisterButton.setOnClickListener {
@@ -54,5 +56,6 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+    //a.findUsersByLogin(bd, login)
 
 }
