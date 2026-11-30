@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.project1.databinding.ActivityAccountInfoBinding
+import kotlin.math.log
 
 class Account_info : AppCompatActivity() {
     private  lateinit var binding: ActivityAccountInfoBinding
@@ -21,6 +22,10 @@ class Account_info : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val a = Class()
+        val BD = a.openReadyDatabaseBD(this)
+        val userName =
+        binding.Name.setText(intent.getStringExtra("user_name"))
         binding.AIOsnovaButton.setOnClickListener {
             val intent = Intent(this, osnova::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
@@ -40,7 +45,9 @@ class Account_info : AppCompatActivity() {
 
         }
         binding.AIChangeButton.setOnClickListener {
-
+            val intent = Intent(this, ChangeAI::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            startActivity(intent)
         }
     }
 }

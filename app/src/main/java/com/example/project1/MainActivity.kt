@@ -39,6 +39,12 @@ class MainActivity : AppCompatActivity() {
                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                                Intent.FLAG_ACTIVITY_CLEAR_TASK
                        startActivity(intent)
+                       val intent1 = Intent(this,
+                           Account_info::class.java).apply {
+                           putExtra("user_name", user.Name)
+                       }
+                       startActivity(intent1)
+                       startActivity(intent)
                        finish()
                    }else binding.MistakeText.text = "Логин или пароль неверны!"
                }else binding.MistakeText.text = "Пользователь не найден"
