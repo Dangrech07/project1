@@ -24,6 +24,10 @@ class osnova : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val username = intent.getStringExtra("Name")
+        val userlog = intent.getStringExtra("Login")
+
+
         binding.OsnovaOsnovaButton.setOnClickListener {
 
         }
@@ -38,7 +42,10 @@ class osnova : AppCompatActivity() {
             startActivity(intent)
         }
         binding.OsnovaAIButton.setOnClickListener {
-            val intent = Intent(this, Account_info::class.java)
+            val intent = Intent(this, Account_info::class.java).apply {
+                putExtra("Name",username)
+                putExtra("Login", userlog)
+            }
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             startActivity(intent)
         }

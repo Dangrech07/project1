@@ -34,18 +34,29 @@ class MainActivity : AppCompatActivity() {
                if(users.size == 1){
                    val user = users.first()
                    if(user.Password == password){
+                       /*val name = user.Name
+                       val intent1 = Intent(this,
+                           Account_info::class.java).apply {
+                           putExtra("Name", name)
+                       }
+                       startActivity(intent1)
+
+                       val intent2 = Intent(this,
+                           ChangeAI::class.java).apply {
+
+                       }*/
+
+
                        val intent = Intent(this,
-                           osnova::class.java)
+                           osnova::class.java).apply {
+                           putExtra("Name", user.Name)
+                           putExtra("Login",user.Login)
+                       }
                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                                Intent.FLAG_ACTIVITY_CLEAR_TASK
                        startActivity(intent)
-                       val intent1 = Intent(this,
-                           Account_info::class.java).apply {
-                           putExtra("user_name", user.Name)
-                       }
-                       startActivity(intent1)
-                       startActivity(intent)
                        finish()
+
                    }else binding.MistakeText.text = "Логин или пароль неверны!"
                }else binding.MistakeText.text = "Пользователь не найден"
            }else binding.MistakeText.text = "Логин и пароль не могут быть пустыми!"

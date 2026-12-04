@@ -72,7 +72,6 @@ class Class {
             put("Password", password) // Колонка "population" = переменная population
         }
 
-        // 2. Вызываем insert и получаем ID новой строки (или -1 при ошибке)
         val newRowId = db.insert(
             "Users", // Имя таблицы
             null,     // nullColumnHack (нужен, если values пустой)
@@ -91,15 +90,12 @@ class Class {
             arrayOf(Login) // Значения подставляются вместо "?"
         )
 
-        // 2. use {} гарантирует, что курсор закроется после чтения (даже при ошибке)
         cursor.use { c ->
-            // 3. Кэшируем индексы колонок ДО цикла (так быстрее)
             val idIdx = c.getColumnIndexOrThrow("ID")
             val nameIdx = c.getColumnIndexOrThrow("Name")
             val loginIdx = c.getColumnIndexOrThrow("Login")
             val passIdx = c.getColumnIndexOrThrow("Password")
 
-            // 4. moveToNext() возвращает false, когда строки закончились
             if (c.moveToNext()) {
                 result.add(
                     User(

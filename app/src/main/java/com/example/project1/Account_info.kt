@@ -24,8 +24,9 @@ class Account_info : AppCompatActivity() {
         }
         val a = Class()
         val BD = a.openReadyDatabaseBD(this)
-        val userName =
-        binding.Name.setText(intent.getStringExtra("user_name"))
+        val username = intent.getStringExtra("Name")
+        val userlog = intent.getStringExtra("Login")
+        binding.Name.text=intent.getStringExtra("Name")?:"be"
         binding.AIOsnovaButton.setOnClickListener {
             val intent = Intent(this, osnova::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
@@ -45,7 +46,10 @@ class Account_info : AppCompatActivity() {
 
         }
         binding.AIChangeButton.setOnClickListener {
-            val intent = Intent(this, ChangeAI::class.java)
+            val intent = Intent(this, ChangeAI::class.java).apply {
+                putExtra("Name",username)
+                putExtra("Login",userlog)
+            }
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             startActivity(intent)
         }
