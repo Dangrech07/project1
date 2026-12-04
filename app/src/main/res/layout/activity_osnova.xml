@@ -157,7 +157,7 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/Osnova_BottomNav"
         android:layout_width="410dp"
-        android:layout_height="40dp"
+        android:layout_height="50dp"
         android:background="#00000000"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -175,7 +175,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/Osnova_Menu_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ai_icon" />
 
             <ImageButton
@@ -185,7 +184,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/Osnova_AI_Button"
                 app:layout_constraintStart_toEndOf="@+id/Osnova_Search_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/menu_icon" />
 
             <ImageButton
@@ -195,7 +193,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/Osnova_Menu_Button"
                 app:layout_constraintStart_toEndOf="@+id/Osnova_Osnova_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/search_icon" />
 
             <ImageButton
@@ -205,7 +202,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/Osnova_Search_Button"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/osnova_icon" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.bottomnavigation.BottomNavigationView>

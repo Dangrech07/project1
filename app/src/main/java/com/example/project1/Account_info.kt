@@ -52,6 +52,7 @@ class Account_info : AppCompatActivity() {
             }
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
             startActivity(intent)
+            binding.Name.text=intent.getStringExtra("NewName")
         }
     }
 }

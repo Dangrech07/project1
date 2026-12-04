@@ -1,5 +1,6 @@
 package com.example.project1
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -23,14 +24,19 @@ class ChangeAI : AppCompatActivity() {
         val a = Class()
         val BD = a.openReadyDatabaseBD(this)
         val log = intent.getStringExtra("Login").toString()
-        val oldName = intent.getStringExtra("Name")
+        binding.ChangeName.setText(intent.getStringExtra("Name").toString())
         binding.CAISaveButton.setOnClickListener {
             val newName = binding.ChangeName.text.toString()
             val find = (a.findUsersByLogin(BD, log)).first()
             val update = a.updateName(BD,log, newName)
+            val intent = Intent(this, Account_info::class.java).apply {
+                putExtra("NewName",newName)
+            }
             finish()
         }
-
+        binding.CAICancelButton.setOnClickListener {
+            finish()
+        }
 
     }
 }

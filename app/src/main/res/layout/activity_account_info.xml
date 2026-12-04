@@ -10,7 +10,7 @@
     <ScrollView
         android:id="@+id/scrollView2"
         android:layout_width="410dp"
-        android:layout_height="641dp"
+        android:layout_height="631dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/navigationView">
@@ -31,6 +31,7 @@
 
             <TextView
                 android:id="@+id/Name"
+                style="@style/TextAppearance.AppCompat."
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Имя Фамилия"
@@ -38,8 +39,7 @@
                 app:layout_constraintBottom_toTopOf="@+id/linearLayout"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/imageView3"
-                style="@style/TextAppearance.AppCompat."/>
+                app:layout_constraintTop_toBottomOf="@+id/imageView3" />
 
             <LinearLayout
                 android:id="@+id/linearLayout"
@@ -120,7 +120,7 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/AI_ButtomNav"
         android:layout_width="410dp"
-        android:layout_height="40dp"
+        android:layout_height="50dp"
         android:background="#00000000"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -138,7 +138,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/AI_Menu_Button"
                 app:layout_constraintStart_toEndOf="@+id/AI_osnova_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/search_icon" />
 
             <ImageButton
@@ -148,7 +147,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/AI_AI_Button"
                 app:layout_constraintStart_toEndOf="@+id/Menu_Search_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/menu_icon" />
 
             <ImageButton
@@ -158,7 +156,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/AI_Menu_Button"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ai_icon" />
 
             <ImageButton
@@ -168,7 +165,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/Menu_Search_Button"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/osnova_icon" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.bottomnavigation.BottomNavigationView>
